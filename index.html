@@ -1,0 +1,2082 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>아이올렛 · 속눈썹전문샵</title>
+  <meta name="description" content="유행 말고, 결과를 만드는 곳. 속눈썹 전문가가 운영하는 속눈썹전문샵 아이올렛.">
+  <style>
+    /*
+     * 아이올렛 (EYEOLET) — Soft, airy editorial layout inspired by 425lash.github.io
+     * Neutral ivory ground (#FAF8F5), pure white soft cards, deep calm navy accent (#14223B) used sparingly.
+     * Generous whitespace, delicate hairlines, zero harsh borders.
+     * Single sans-serif family (Noto Sans KR / Pretendard fallback).
+     */
+
+    :root {
+      color-scheme: light;
+      --bg: #FFFFF7;
+      --card: #FFFFFF;
+      --sand: #E7E7DD;
+      --navy: #1D1D1B;
+      --navy-hover: #000000;
+      --powder: #E7E7DD;
+      --navy-tint: #EFEFE7;
+      --ink: #1D1D1B;
+      --muted: #62625B;
+      --subtle: #929288;
+      --line: #E7E7DD;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-serif: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      letter-spacing: -0.02em;
+      overflow-x: hidden;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    h1, h2, h3, button {
+      font-family: var(--font-sans);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Slim Top Banner */
+    .top-banner {
+      width: 100%;
+      background: var(--navy);
+      color: #FFFFFF;
+      min-height: 38px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .top-banner-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: 0.88;
+      white-space: nowrap;
+    }
+
+    /* Whisper-quiet Brand Bar */
+    .brand-bar {
+      padding: 18px 22px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .brand-word {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--ink);
+    }
+
+    /* Hero — 425 editorial framed card with 3 photos */
+    .hero {
+      padding: 18px 16px 32px;
+      display: block;
+    }
+
+    .hero-frame {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 26px 20px 22px;
+      box-shadow: 0 8px 28px rgba(29, 29, 27, 0.04);
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-headline .soft {
+      color: #8C8C84;
+      font-weight: 400;
+    }
+
+    .hero-brand {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .hero-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-col-right {
+      padding-top: 12px;
+    }
+
+    .hero-tile {
+      margin: 0;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #F4F4EE;
+    }
+
+    .hero-tile img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-caption {
+      margin: 8px 2px 0;
+      text-align: right;
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-quiet {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .hero-photo {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 10px 30px rgba(29, 29, 27, 0.05);
+      border: 1px solid var(--line);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Sections — generous soft spacing */
+    .section {
+      padding: 40px 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .eyebrow::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Signature horizontal swipe — soft white cards */
+    .sig-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 2px 22px 10px;
+      margin: 0 -22px;
+      scrollbar-width: none;
+    }
+
+    .sig-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sig-card {
+      flex: 0 0 248px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 186px;
+      box-shadow: 0 6px 24px rgba(20, 20, 20, 0.04);
+    }
+
+    .sig-num {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--subtle);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sig-name {
+      margin: 10px 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sig-price {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sig-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .sig-tag {
+      display: inline-block;
+      align-self: flex-start;
+      width: fit-content;
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    /* Menu tabs — segmented white floating card bar */
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 5px;
+      border-radius: 14px;
+      background: #EFEFE7;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      min-height: 56px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #6B6B63;
+      font-size: 14.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-en {
+      font-family: var(--font-serif);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7D7D75;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: #FFFFFF;
+      border-color: #DFDFD4;
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(29, 29, 27, 0.06);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-en {
+      color: var(--navy);
+    }
+
+    .menu-list {
+      padding: 4px 0;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 2px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu-row:last-child {
+      border-bottom: 0;
+    }
+
+    .menu-row[hidden] {
+      display: none;
+    }
+
+    .menu-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .menu-badge {
+      font-family: var(--font-serif);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      line-height: 1.4;
+    }
+
+    .menu-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      padding: 6px 2px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .loc-note-oneline {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cal-cell.off {
+      color: var(--navy);
+      background: #EFEFE7;
+      font-weight: 600;
+    }
+
+    .menu-desc {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .menu-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .soft-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Real Photos — clean borderless tiles */
+    .photo-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .photo-tile {
+      margin: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .photo-tile img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    /* First Visit — calm, airy, minimal like 425 */
+    .first-visit {
+      padding: 12px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .first-visit p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .first-visit-btn {
+      min-height: 44px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(20, 34, 59, 0.04);
+    }
+
+    /* Reviews — editorial serif number & crisp bordered cards */
+    .review-top {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin: 8px 0 10px;
+    }
+
+    .review-num {
+      font-family: "Hahmlet", "Noto Serif CJK KR", Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .review-stars {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+    }
+
+    .review-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #DFDFD4;
+      color: var(--ink);
+    }
+
+    .chip strong {
+      font-family: "Hahmlet", "Noto Serif CJK KR", Georgia, serif;
+      color: var(--navy);
+      font-weight: 500;
+      margin-left: 5px;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .review-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E4DC;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .review-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* Hours & Calendar */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .today-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--navy-tint);
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .hours-box {
+      background: #FFFFFF;
+      border: 1px solid #E5E4DC;
+      border-radius: 16px;
+      padding: 6px 20px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid #EFEEE8;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .hours-row:last-child {
+      border-bottom: 0;
+    }
+
+    .hours-row strong {
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-head-out {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+    }
+
+    .cal-legend {
+      font-size: 11px;
+      color: var(--muted);
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    .cal-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E4DC;
+      border-radius: 16px;
+      padding: 18px 14px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-dow {
+      font-size: 11px;
+      color: var(--subtle);
+      padding-bottom: 6px;
+    }
+
+    .cal-cell {
+      min-height: 36px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .cal-cell.muted {
+      color: #D2CFC9;
+    }
+
+    .cal-cell.sat {
+      color: var(--ink);
+      background: #E7E7DD;
+    }
+
+    .cal-cell.sun {
+      color: var(--subtle);
+      background: #F4F4EE;
+    }
+
+    .cal-cell.today {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .cal-sub {
+      font-size: 9px;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+
+    /* Location — super clean, no map */
+    .loc-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: 0 6px 24px rgba(20, 20, 20, 0.035);
+    }
+
+    .loc-name {
+      margin: 0 0 4px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+    }
+
+    .loc-addr {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .loc-meta {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .loc-meta li {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid #F2EFEA;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .loc-meta strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .loc-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .loc-btns .btn {
+      padding: 0 8px;
+      font-size: 13px;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .tab-footer-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: 12px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: transform 0.12s ease;
+    }
+
+    .tab-footer-link:active {
+      transform: scale(0.98);
+    }
+
+    .tab-footer-link[hidden] {
+      display: none;
+    }
+
+    /* Connect list */
+    .connect-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .connect-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .connect-row:last-child {
+      border-bottom: 0;
+    }
+
+    .connect-en {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--subtle);
+      margin-left: 8px;
+    }
+
+    .connect-arrow {
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 28px 22px 34px;
+      font-size: 12px;
+      color: var(--subtle);
+      line-height: 1.8;
+    }
+
+    /* Bottom Action Dock — 425 style wide button + 3 square icon buttons */
+    .dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(255, 255, 247, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .dock {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 48px 48px 48px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dock-primary {
+      height: 48px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .dock-icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+
+    .dock-primary:active,
+    .dock-icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .modal-head-dot {
+      background-color: var(--navy);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 12px 12px;
+      text-align: center;
+      padding: 32px 22px 26px;
+    }
+
+    .modal-period-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.04em;
+    }
+
+    .modal-close-circle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #F2EFEA;
+    }
+
+    .modal-footer-btn {
+      min-height: 38px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-footer-btn.underline {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .modal-footer-div {
+      height: 14px;
+      background: var(--line);
+    }
+
+    /* Event Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(20, 20, 20, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bg[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 22px 22px 18px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid #F2EFEA;
+    }
+
+    .modal-item:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .modal-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .modal-item span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Lash One Day Class — editorial centered layout */
+    .class-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 12px 4px 6px;
+    }
+
+    .class-title {
+      margin: 0 0 24px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .class-body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .class-body p {
+      margin: 0;
+    }
+
+    .class-dash {
+      width: 180px;
+      margin: 30px auto 26px;
+      border: 0;
+      border-top: 1.5px dashed rgba(29, 29, 27, 0.55);
+    }
+
+    .class-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 440px;
+      min-height: 52px;
+      margin: 28px auto 24px;
+      padding: 0 20px;
+      border-radius: 14px;
+      background: #4F4F4A;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .class-cta:active {
+      transform: scale(0.98);
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .class-photo {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #F4F4EC;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 4px 16px rgba(20, 20, 20, 0.05);
+    }
+
+    .class-photo.feature {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 5;
+    }
+
+    .class-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .class-tags {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .class-tags-dot {
+      opacity: 0.5;
+    }
+
+    /* New Year Event — luxury editorial atelier layout */
+    .event-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 6px 0 4px;
+    }
+
+    .event-kicker {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .event-display {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .event-period {
+      margin: 14px 0 4px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .event-period-sub {
+      margin: 0 0 28px;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .event-menu {
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      text-align: left;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 4px;
+    }
+
+    .event-row + .event-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .event-row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .event-idx {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--subtle);
+      flex-shrink: 0;
+    }
+
+    .event-name {
+      margin: 0 0 3px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .event-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .event-row-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .event-orig {
+      display: block;
+      font-size: 12px;
+      color: var(--subtle);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+
+    .event-price {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .event-price span {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      margin-left: 2px;
+    }
+
+    .event-gift-note {
+      margin: 26px 0 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .event-gift-sub {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .event-notes {
+      margin: 0 0 24px;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .modal-menu {
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .modal-pass {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+    }
+
+    .modal-pass + .modal-pass {
+      border-top: 1px solid var(--line);
+    }
+
+    .modal-pass-name {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-pass-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .modal-pass-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .modal-pass-price {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .modal-pass-price span {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 400;
+      margin-left: 1px;
+    }
+
+    .modal-subhead {
+      margin: 2px 0 -2px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      font-family: var(--font-serif);
+    }
+
+    /* Wide screen */
+    @media (min-width: 720px) {
+      .hero {
+        padding: 32px 24px 44px;
+      }
+
+      .hero-frame {
+        padding: 38px 36px 32px;
+      }
+
+      .hero-headline {
+        font-size: 32px;
+      }
+
+      .section {
+        padding: 50px 24px;
+      }
+
+      .event-display {
+        font-size: 40px;
+      }
+
+      .sig-row {
+        margin: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .review-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hours-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        align-items: start;
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Hahmlet:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+  <button type="button" class="top-banner" id="openEventBtn">
+    <span>2027 신년 이벤트 · 1.1 – 1.14 기간한정 횟수권</span>
+    <span class="top-banner-link">자세히</span>
+  </button>
+
+  <header class="brand-bar wrap">
+    <span class="brand-word">EYEOLET</span>
+    <span>@eye_olet · 청주 봉명동</span>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero — Eunji's custom real-lash editorial poster -->
+    <section class="hero">
+      <div class="hero-frame" style="padding: 0; overflow: hidden; border: none; background: transparent;">
+        <img src="assets/hero-eyeolet-book-full.png" alt="EYEOLET 화보집 커버" style="display: block; width: 100%; height: auto; border-radius: 14px;">
+      </div>
+    </section>
+
+    <!-- Signature -->
+    <section class="section" id="signature">
+      <p class="eyebrow">Signature</p>
+      <h2 class="section-title">아이올렛 대표 시술</h2>
+      <p class="section-sub">옆으로 넘겨 보세요.</p>
+
+      <div class="sig-row">
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">01</div>
+            <h3 class="sig-name">딥케어블랙광채펌</h3>
+            <p class="sig-price">50,000원</p>
+            <p class="sig-desc">블랙의 선명한 컬러감과 속눈썹 속부터 깊이 있게 채워주는 3단계 고영양 집중 케어를 결합한 프리미엄 펌.</p>
+          </div>
+          <span class="sig-tag">Premium · Best</span>
+        </article>
+
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">02</div>
+            <h3 class="sig-name">딥케어광채펌</h3>
+            <p class="sig-price">45,000원</p>
+            <p class="sig-desc">속눈썹 속부터 깊이 있게 채워주는 3단계 고영양 집중 케어를 결합한 프리미엄 펌.</p>
+          </div>
+          <span class="sig-tag">Deep Care</span>
+        </article>
+
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">03</div>
+            <h3 class="sig-name">광채펌</h3>
+            <p class="sig-price">40,000원</p>
+            <p class="sig-desc">속눈썹에 풍부한 수분과 영양을 공급해 매끄러운 결감과 자연스러운 윤기를 살려주는 펌.</p>
+          </div>
+          <span class="sig-tag">Signature</span>
+        </article>
+
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">04</div>
+            <h3 class="sig-name">아찔컬 연장</h3>
+            <p class="sig-price">60,000원</p>
+            <p class="sig-desc">마스카라를 한 듯 아찔하게 올라간 컬감과 자연스러운 디자인으로, 인위적이지 않은 또렷한 눈매를 완성하는 연장.</p>
+          </div>
+          <span class="sig-tag">Best</span>
+        </article>
+
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">05</div>
+            <h3 class="sig-name">포인트 연장</h3>
+            <p class="sig-price">30,000원</p>
+            <p class="sig-desc">래쉬펌의 컬과 자연스럽게 어우러지도록 디자이너만의 기법으로 속눈썹펌 직후 섬세한 포인트를 더하는 믹스 디자인.</p>
+          </div>
+          <span class="sig-tag">Perm + Ext</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Menu · Price -->
+    <section class="section" id="menu">
+      <p class="eyebrow">Menu</p>
+      <h2 class="section-title">메뉴 · 가격</h2>
+      <p class="section-sub">모든 시술은 1:1 예약제로 진행돼요.</p>
+
+      <div class="tab-row" role="tablist" aria-label="시술 분류">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="ext">연장<span class="tab-en">Design Lash</span></button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="perm">펌<span class="tab-en">Perm</span></button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="care">영양제<span class="tab-en">Care</span></button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="class">수강<span class="tab-en">Class</span></button>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-row" data-group="ext">
+          <div>
+            <div class="menu-name">아찔컬 연장<span class="menu-badge">BEST</span></div>
+            <div class="menu-desc">마스카라 한 듯 또렷하게 올라간 컬감</div>
+          </div>
+          <div class="menu-price">60,000원</div>
+        </div>
+        <div class="menu-row" data-group="ext">
+          <div>
+            <div class="menu-name">플랫모 연장</div>
+            <div class="menu-desc">가볍고 밀착력이 좋아 편안한 유지력</div>
+          </div>
+          <div class="menu-price">55,000원</div>
+        </div>
+        <div class="menu-row" data-group="ext">
+          <div>
+            <div class="menu-name">실크모 연장</div>
+            <div class="menu-desc">부드러운 결감으로 데일리에 부담 없이</div>
+          </div>
+          <div class="menu-price">50,000원</div>
+        </div>
+        <div class="menu-row" data-group="ext">
+          <div>
+            <div class="menu-name">포인트 연장</div>
+            <div class="menu-desc">속눈썹펌 직후 섬세한 포인트를 더하는 믹스 디자인</div>
+          </div>
+          <div class="menu-price">30,000원</div>
+        </div>
+        <div class="menu-row" data-group="ext">
+          <div>
+            <div class="menu-name">언더 연장</div>
+            <div class="menu-desc">아래 속눈썹에 자연스럽게</div>
+          </div>
+          <div class="menu-price">20,000원</div>
+        </div>
+
+        <div class="menu-row" data-group="perm" hidden>
+          <div>
+            <div class="menu-name">딥케어블랙광채펌<span class="menu-badge">BEST</span></div>
+            <div class="menu-desc">블랙의 선명한 컬러감 + 3단계 고영양 집중 케어</div>
+          </div>
+          <div class="menu-price">50,000원</div>
+        </div>
+        <div class="menu-row" data-group="perm" hidden>
+          <div>
+            <div class="menu-name">(첫방문 할인) 딥케어광채펌</div>
+            <div class="menu-desc">3단계 고영양 집중 케어 결합 프리미엄 펌</div>
+          </div>
+          <div class="menu-price">45,000원</div>
+        </div>
+        <div class="menu-row" data-group="perm" hidden>
+          <div>
+            <div class="menu-name">블랙광채펌</div>
+            <div class="menu-desc">선명한 블랙 컬러감과 자연스러운 윤기</div>
+          </div>
+          <div class="menu-price">45,000원</div>
+        </div>
+        <div class="menu-row" data-group="perm" hidden>
+          <div>
+            <div class="menu-name">광채펌</div>
+            <div class="menu-desc">풍부한 수분과 영양 공급, 자연스러운 윤기</div>
+          </div>
+          <div class="menu-price">40,000원</div>
+        </div>
+
+        <div class="menu-row" data-group="care" hidden>
+          <div>
+            <div class="menu-name">마법의 성장제</div>
+            <div class="menu-desc">매장에서 바르는 법 안내 후 판매해요</div>
+          </div>
+          <div class="menu-price">105,000원</div>
+        </div>
+        <div class="menu-row" data-group="care" hidden>
+          <div>
+            <div class="menu-name">마스카라세럼</div>
+            <div class="menu-desc">마스카라보다 뛰어난 효과</div>
+          </div>
+          <div class="menu-price">33,000원</div>
+        </div>
+        <div class="menu-row" data-group="care" hidden>
+          <div>
+            <div class="menu-name">미니 영양제</div>
+            <div class="menu-desc">2개 이상 구매 시 1개당 10,000원</div>
+          </div>
+          <div class="menu-price">15,000원</div>
+        </div>
+        <div class="menu-row" data-group="care" hidden>
+          <div>
+            <div class="menu-name">마렌 영양제 (블랙 / 투명 / 듀얼)</div>
+            <div class="menu-desc">데일리 케어용 · 매장 전용</div>
+          </div>
+          <div class="menu-price">별도문의</div>
+        </div>
+
+        <div class="menu-row" data-group="class" hidden>
+          <div>
+            <div class="menu-name">속눈썹펌 수강</div>
+            <div class="menu-desc">이론·실습부터 1인샵 운영 노하우까지 1:1 커리큘럼</div>
+          </div>
+          <div class="menu-price">별도문의</div>
+        </div>
+        <div class="menu-row" data-group="class" hidden>
+          <div>
+            <div class="menu-name">속눈썹연장 수강</div>
+            <div class="menu-desc">디자인·기법·촬영까지 1:1 커리큘럼</div>
+          </div>
+          <div class="menu-price">별도문의</div>
+        </div>
+      </div>
+
+      <a class="tab-footer-link" data-group-link="care" href="https://pf.kakao.com/_sQxexcT/107831173" hidden>상세한 설명 확인 →</a>
+      <a class="tab-footer-link" data-group-link="class" href="https://pf.kakao.com/_sQxexcT/90687986" hidden>커리큘럼 확인 →</a>
+    </section>
+
+    <!-- Lash Class -->
+    <section class="section" id="class">
+      <div class="class-wrap">
+        <h2 class="class-title">✦ Lash Class ✦</h2>
+
+        <div class="class-body">
+          <p>기본부터 디테일까지,<br>실제 시술에 필요한 노하우를 담아.</p>
+          <p>속눈썹 펌과 연장의 이론 및 실습,<br>디자인에 대한 이해와 섬세한 시술 테크닉,<br>시술 사진 촬영부터 1인샵 운영에 필요한 정보까지.</p>
+          <p>현장에서 직접 경험하고 쌓아온 노하우를<br>하나하나 꼼꼼하게 전해드립니다.</p>
+          <p>나만의 기술과 감각을 만들어가는 시간.</p>
+        </div>
+
+        <a class="class-cta" href="https://pf.kakao.com/_sQxexcT/chat">수강 문의</a>
+
+        <div class="class-grid" aria-label="수강생 실습 사진">
+          <figure class="class-photo feature"><img src="assets/class-1.png" alt="아이올렛 1:1 마스터 클래스 실습"></figure>
+          <figure class="class-photo"><img src="assets/class-2.png" alt="수강생 시술 전후 정면"></figure>
+          <figure class="class-photo"><img src="assets/class-3.png" alt="수강생 시술 후 정면 및 옆모습"></figure>
+          <figure class="class-photo"><img src="assets/class-4.png" alt="수강생 시술 후 누워서 비교"></figure>
+          <figure class="class-photo"><img src="assets/class-5.png" alt="수강생 확대 시술 사진"></figure>
+          <figure class="class-photo"><img src="assets/class-6.png" alt="수강생 옆모습 및 정면 실습작"></figure>
+          <figure class="class-photo"><img src="assets/class-7.png" alt="수강생 눈감샷과 옆태샷"></figure>
+        </div>
+
+        <p class="class-tags">
+          <span>LASH EXTENSION</span>
+          <span class="class-tags-dot" aria-hidden="true">·</span>
+          <span>LASH LIFTING</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- First Visit -->
+    <section class="section">
+      <div class="first-visit">
+        <p class="eyebrow" style="margin: 0;">First Visit</p>
+        <p>
+          네이버 플레이스 알림받기 하시면<br>
+          첫 방문 5,000원 할인 쿠폰을 드려요<br>
+          <span style="font-size: 12px; color: var(--muted);">(딥케어광채펌부터 사용 가능)</span>
+        </p>
+        <a class="first-visit-btn" href="https://m.place.naver.com/place/1264182681/ticket">플레이스에서 알림받기</a>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <p class="eyebrow">Review</p>
+      <h2 class="section-title">다녀가신 분들의 말</h2>
+
+      <div class="review-top">
+        <span class="review-num">593</span>
+        <span class="review-stars" aria-hidden="true">★★★★★</span>
+        <span class="review-sub">네이버 전체 리뷰 593건 (방문자 414 · 블로그 179)</span>
+      </div>
+      <p class="soft-note" style="margin: -8px 0 16px;">방문자 리뷰: 글·사진 394 + 키워드·별점 20</p>
+
+      <div class="chip-row">
+        <span class="chip">시술이 꼼꼼해요<strong>321</strong></span>
+        <span class="chip">맞춤 디자인<strong>314</strong></span>
+        <span class="chip">친절해요<strong>275</strong></span>
+        <span class="chip">눈이 편안해요<strong>172</strong></span>
+        <span class="chip">유지력이 좋아요<strong>155</strong></span>
+      </div>
+
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="review-meta">
+            <span class="review-author">kdw****</span>
+            <span>12.28 · 첫방문</span>
+          </div>
+          <p class="review-text">“사진보다 실물이 훨씬 예뻐요! 원하는 바짝컬 해주셨고 결과물 감동입니다.. 감사해요!”</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-meta">
+            <span class="review-author">yuunchae</span>
+            <span>12.16 · 6번째 방문</span>
+          </div>
+          <p class="review-text">“일정이 안 맞아서 다른 곳 갔었는데 결국 돌돌아(돌고 돌아 아이올렛)! 바짝 속눈썹과 함께 연말을 마무리할 겁니다.”</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-meta">
+            <span class="review-author">wld****</span>
+            <span>12.03 · 13번째 방문</span>
+          </div>
+          <p class="review-text">“속눈썹펌만 6년째 받고 있는데 여기만한 맛집 없어요. 이사 갔다가 여기만큼 맘에 드는 집 없어서 다시 다니려구요.”</p>
+        </article>
+      </div>
+
+      <p class="soft-note">
+        네이버 플레이스 방문자 리뷰 기준 ·
+        <a href="https://m.place.naver.com/place/1264182681/review/visitor" style="color: var(--navy); text-decoration: underline;">더 보기</a>
+      </p>
+    </section>
+
+    <!-- Hours & Calendar -->
+    <section class="section" id="hours">
+      <p class="eyebrow">Hours</p>
+      <h2 class="section-title">영업시간</h2>
+
+      <div class="hours-grid">
+        <div>
+          <span class="today-pill" id="liveStatusPill">● 영업시간 확인 중</span>
+          <div class="hours-box">
+            <div class="hours-row">
+              <span>월 · 화 · 수 · 목 · 금</span>
+              <strong>11:00 – 20:00</strong>
+            </div>
+            <div class="hours-row">
+              <span>토요일</span>
+              <strong>11:00 – 18:00<br><span style="font-size: 12px; font-weight: 400; color: var(--muted);">마지막 예약 17:00</span></strong>
+            </div>
+            <div class="hours-row">
+              <span>일요일</span>
+              <strong style="color: var(--navy);">정기휴무</strong>
+            </div>
+            <div class="hours-row">
+              <span>1월 지정 휴무</span>
+              <strong style="color: var(--navy);">1/1(금) · 1/5(화) · 1/6(수)</strong>
+            </div>
+          </div>
+          <p class="soft-note">집중 시술 타임: 11:00 / 12:00 / 13:00 / 14:00</p>
+        </div>
+
+        <div>
+          <div class="cal-head-out">
+            <span class="cal-title">2027 JANUARY</span>
+            <span class="cal-legend"><span>● 일·지정일 휴무</span><span>● 토 17시 마감</span></span>
+          </div>
+          <div class="cal-card" aria-label="2027년 1월 휴무 달력">
+          <div class="cal-grid">
+            <div class="cal-dow">일</div>
+            <div class="cal-dow">월</div>
+            <div class="cal-dow">화</div>
+            <div class="cal-dow">수</div>
+            <div class="cal-dow">목</div>
+            <div class="cal-dow">금</div>
+            <div class="cal-dow">토</div>
+
+            <div class="cal-cell muted">27</div>
+            <div class="cal-cell muted">28</div>
+            <div class="cal-cell muted">29</div>
+            <div class="cal-cell muted">30</div>
+            <div class="cal-cell muted">31</div>
+            <div class="cal-cell off">1<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell sat">2<span class="cal-sub">17시</span></div>
+
+            <div class="cal-cell sun">3<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell">4</div>
+            <div class="cal-cell off">5<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell off">6<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell">7</div>
+            <div class="cal-cell">8</div>
+            <div class="cal-cell sat">9<span class="cal-sub">17시</span></div>
+
+            <div class="cal-cell sun">10<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell">11</div>
+            <div class="cal-cell">12</div>
+            <div class="cal-cell">13</div>
+            <div class="cal-cell">14</div>
+            <div class="cal-cell">15</div>
+            <div class="cal-cell sat">16<span class="cal-sub">17시</span></div>
+
+            <div class="cal-cell sun">17<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell">18</div>
+            <div class="cal-cell">19</div>
+            <div class="cal-cell">20</div>
+            <div class="cal-cell">21</div>
+            <div class="cal-cell">22</div>
+            <div class="cal-cell sat">23<span class="cal-sub">17시</span></div>
+
+            <div class="cal-cell sun">24<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell">25</div>
+            <div class="cal-cell">26</div>
+            <div class="cal-cell">27</div>
+            <div class="cal-cell">28</div>
+            <div class="cal-cell">29</div>
+            <div class="cal-cell sat">30<span class="cal-sub">17시</span></div>
+
+            <div class="cal-cell sun">31<span class="cal-sub">휴무</span></div>
+            <div class="cal-cell muted">1</div>
+            <div class="cal-cell muted">2</div>
+            <div class="cal-cell muted">3</div>
+            <div class="cal-cell muted">4</div>
+            <div class="cal-cell muted">5</div>
+            <div class="cal-cell muted">6</div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="section" id="location">
+      <p class="eyebrow">Location</p>
+      <h2 class="section-title">오시는 길</h2>
+
+      <div class="loc-card">
+        <p class="loc-name">EYEOLET · 1F 101</p>
+        <p class="loc-addr">충북 청주시 흥덕구 1순환로585번길 40, 1층 101호 (봉명동)</p>
+
+        <ul class="loc-meta">
+          <li><strong>버스</strong><span>연일빌딩 정류장 도보 3분 · 봉명1동행정복지센터 도보 3분</span></li>
+          <li><strong>주차</strong><span>건물 옆 공영주차장(봉명동 967번지 일원 노외주차장) 무료 주차 가능 · T-Map '아이올렛' 검색</span></li>
+          <li><strong>전화</strong><span class="loc-note-oneline"><a href="tel:050713380797" style="text-decoration: underline;">0507-1338-0797</a> · 시술 중엔 카톡 문의 주세요</span></li>
+        </ul>
+
+        <div class="loc-btns">
+          <a class="btn btn-navy" href="https://map.naver.com/p/entry/place/1264182681">네이버지도</a>
+          <a class="btn btn-quiet" href="https://place.map.kakao.com/71903563">카카오맵</a>
+          <a class="btn btn-quiet" href="tel:050713380797">전화 문의</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section class="section" id="connect">
+      <p class="eyebrow">Connect</p>
+      <h2 class="section-title">아이올렛과 이어지기</h2>
+
+      <div class="connect-list">
+        <a class="connect-row" href="https://m.place.naver.com/place/1264182681/ticket">
+          <span>네이버 예약<span class="connect-en">Booking</span></span>
+          <span class="connect-arrow">→</span>
+        </a>
+        <a class="connect-row" href="https://pf.kakao.com/_sQxexcT/chat">
+          <span>카톡 시술·수강 문의<span class="connect-en">Kakao Talk</span></span>
+          <span class="connect-arrow">→</span>
+        </a>
+        <a class="connect-row" href="https://www.instagram.com/eye_olet/">
+          <span>인스타그램<span class="connect-en">@eye_olet</span></span>
+          <span class="connect-arrow">→</span>
+        </a>
+        <a class="connect-row" href="https://m.place.naver.com/place/1264182681/review/visitor">
+          <span>네이버 플레이스 후기<span class="connect-en">Review</span></span>
+          <span class="connect-arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div>속눈썹 전문가가 운영하는 속눈썹전문샵 · 아이올렛</div>
+    <div>충북 청주시 흥덕구 1순환로585번길 40, 1층 101호 · 0507-1338-0797</div>
+    <div>© 2026 EYEOLET</div>
+  </footer>
+
+  <!-- Bottom Action Dock — 425 style -->
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="빠른 메뉴">
+      <a class="dock-primary" href="https://m.place.naver.com/place/1264182681/ticket">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>네이버 예약</span>
+      </a>
+      <a class="dock-icon-btn" href="https://pf.kakao.com/_sQxexcT/chat" aria-label="카톡 문의">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </a>
+      <a class="dock-icon-btn" href="https://www.instagram.com/eye_olet/" aria-label="인스타그램">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="dock-icon-btn" href="#menu" aria-label="메뉴·가격">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Event Popup Modal — auto-opens on first visit -->
+  <div class="modal-bg" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head modal-head-dot">
+        <button type="button" class="modal-close-circle" id="closeEventBtn" aria-label="닫기">×</button>
+        <p style="margin: 0 0 8px; font-family: var(--font-serif); font-size: 11px; letter-spacing: 0.22em; opacity: 0.85;">NEW YEAR EVENT</p>
+        <h2 id="eventModalTitle" style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em;">2027 신년 횟수권 오픈 ✨</h2>
+        <span class="modal-period-pill">2027. 01. 01 — 01. 14 · 2주간 한정</span>
+      </div>
+      <div class="modal-body" style="gap: 14px; padding-bottom: 14px;">
+        <div class="modal-menu">
+          <div class="modal-pass">
+            <div>
+              <div class="modal-pass-name">딥케어광채펌 3회권</div>
+              <div class="modal-pass-sub">5,000원 할인 · 구매일로부터 6개월 이내 사용</div>
+            </div>
+            <div class="modal-pass-right">
+              <span class="event-orig">정가 135,000원</span>
+              <div class="modal-pass-price">130,000<span>원</span></div>
+            </div>
+          </div>
+
+          <div class="modal-pass">
+            <div>
+              <div class="modal-pass-name">딥케어블랙광채펌 3회권</div>
+              <div class="modal-pass-sub">10,000원 할인 · 구매일로부터 6개월 이내 사용</div>
+            </div>
+            <div class="modal-pass-right">
+              <span class="event-orig">정가 150,000원</span>
+              <div class="modal-pass-price">140,000<span>원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <div style="font-size: 13.5px; font-weight: 600; color: var(--ink);">횟수권 구매 고객 미니 영양제 증정</div>
+          <div style="font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.55;">
+            구매는 1월 1일부터 가능합니다.<br>
+            준비된 수량 소진 시 증정이 조기 종료될 수 있습니다.
+          </div>
+        </div>
+
+        <a class="btn btn-navy" style="width: 100%; border-radius: 12px; min-height: 48px; margin-top: 4px;" href="https://pf.kakao.com/_sQxexcT/chat">카톡으로 구매·예약 문의 →</a>
+
+        <div class="modal-footer-btns">
+          <button type="button" class="modal-footer-btn underline" id="hideTodayEventBtn">오늘 그만 보기</button>
+          <span class="modal-footer-div" aria-hidden="true"></span>
+          <button type="button" class="modal-footer-btn" id="closeEventFooterBtn">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const rows = document.querySelectorAll('.menu-row');
+      const groupLinks = document.querySelectorAll('.tab-footer-link');
+
+      function setTab(group) {
+        tabBtns.forEach((btn) => {
+          btn.setAttribute('aria-selected', btn.dataset.tab === group ? 'true' : 'false');
+        });
+        rows.forEach((row) => {
+          row.hidden = row.dataset.group !== group;
+        });
+        groupLinks.forEach((link) => {
+          link.hidden = link.dataset.groupLink !== group;
+        });
+        try {
+          sessionStorage.setItem('eyeolet_tab', group);
+        } catch (e) {}
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      try {
+        const saved = sessionStorage.getItem('eyeolet_tab');
+        if (saved) setTab(saved);
+      } catch (e) {}
+
+      // Live open/closed status (Asia/Seoul)
+      const statusPill = document.getElementById('liveStatusPill');
+      if (statusPill) {
+        try {
+          const seoulNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+          const y = seoulNow.getFullYear();
+          const m = seoulNow.getMonth() + 1;
+          const d = seoulNow.getDate();
+          const day = seoulNow.getDay(); // 0=Sun, 6=Sat
+          const mins = seoulNow.getHours() * 60 + seoulNow.getMinutes();
+          const dateKey = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const closedDates = new Set(['2027-01-01', '2027-01-05', '2027-01-06']);
+          if (day === 0 || closedDates.has(dateKey)) {
+            statusPill.innerHTML = '<span style="color:#9E9E95;">●</span> 오늘 휴무';
+          } else {
+            const closeMins = day === 6 ? 18 * 60 : 20 * 60;
+            const closeTxt = day === 6 ? '18:00' : '20:00';
+            const openMins = 11 * 60;
+            if (mins >= openMins && mins < closeMins) {
+              statusPill.innerHTML = `<span style="color:#2D6A4F;">●</span> 지금 영업 중 · ${closeTxt} 마감`;
+            } else if (mins < openMins) {
+              statusPill.innerHTML = '<span style="color:#7A7A72;">●</span> 영업 전 · 11:00 오픈';
+            } else {
+              statusPill.innerHTML = '<span style="color:#7A7A72;">●</span> 영업 종료 · 다음 영업 11:00 오픈';
+            }
+          }
+        } catch (e) {
+          statusPill.textContent = '● 평일 11–20 · 토 11–18';
+        }
+      }
+
+      const modal = document.getElementById('eventModal');
+      const openBtn = document.getElementById('openEventBtn');
+      const closeBtn = document.getElementById('closeEventBtn');
+      const closeFooterBtn = document.getElementById('closeEventFooterBtn');
+      const hideTodayBtn = document.getElementById('hideTodayEventBtn');
+
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      openBtn.addEventListener('click', () => { modal.hidden = false; });
+      closeBtn.addEventListener('click', () => { modal.hidden = true; });
+      if (closeFooterBtn) closeFooterBtn.addEventListener('click', () => { modal.hidden = true; });
+      if (hideTodayBtn) {
+        hideTodayBtn.addEventListener('click', () => {
+          try { sessionStorage.setItem('eyeolet_popup_hide_date', todayStr()); } catch (e) {}
+          modal.hidden = true;
+        });
+      }
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+
+      try {
+        if (sessionStorage.getItem('eyeolet_popup_hide_date') !== todayStr()) {
+          modal.hidden = false;
+        }
+      } catch (e) {
+        modal.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
